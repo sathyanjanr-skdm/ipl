@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IPL first-innings score predictor</title>
+  <meta name="description" content="Pick the teams, venue, batsman and bowler, and get a predicted first-innings total.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🏏</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="form-side">
+      <h1>First-innings score predictor</h1>
+      <p class="lede">Choose the match setup and the pair at the crease. The model returns a predicted total for the innings.</p>
+
+      <form id="form" novalidate>
+        <div class="row two">
+          <div class="field">
+            <label for="bat_team">Batting team</label>
+            <select id="bat_team" name="bat_team" required></select>
+            <p class="error" id="err-bat_team" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="bowl_team">Bowling team</label>
+            <select id="bowl_team" name="bowl_team" required></select>
+            <p class="error" id="err-bowl_team" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="venue">Venue</label>
+          <select id="venue" name="venue" required></select>
+          <p class="error" id="err-venue" role="alert"></p>
+        </div>
+
+        <div class="row two">
+          <div class="field">
+            <label for="batsman">Batsman</label>
+            <input id="batsman" name="batsman" list="batsmen" autocomplete="off" placeholder="Start typing a name" required>
+            <datalist id="batsmen"></datalist>
+            <p class="error" id="err-batsman" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="bowler">Bowler</label>
+            <input id="bowler" name="bowler" list="bowlers" autocomplete="off" placeholder="Start typing a name" required>
+            <datalist id="bowlers"></datalist>
+            <p class="error" id="err-bowler" role="alert"></p>
+          </div>
+        </div>
+
+        <button type="submit" id="submit" disabled>Loading options…</button>
+        <p class="error form-error" id="err-form" role="alert"></p>
+      </form>
+    </section>
+
+    <aside class="board" aria-labelledby="board-title">
+      <h2 id="board-title">Predicted total</h2>
+      <div class="tiles" id="tiles" aria-hidden="true">
+        <span class="tile">–</span><span class="tile">–</span><span class="tile">–</span>
+      </div>
+      <p class="result-text" id="result-text" aria-live="polite">Fill in the form to see a prediction.</p>
+      <dl class="summary" id="summary" hidden>
+        <div><dt>Batting</dt><dd id="s-bat"></dd></div>
+        <div><dt>Bowling</dt><dd id="s-bowl"></dd></div>
+        <div><dt>Venue</dt><dd id="s-venue"></dd></div>
+        <div><dt>At the crease</dt><dd id="s-pair"></dd></div>
+      </dl>
+      <p class="caveat">The model only sees the two teams, the venue, one batsman and one bowler. Overs, wickets and current score aren’t inputs, so treat the number as a rough estimate.</p>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
